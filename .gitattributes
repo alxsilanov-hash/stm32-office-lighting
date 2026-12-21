@@ -1,0 +1,8 @@
+*.hex -text linguist-generated=true
+*.pdsprj binary
+*.pdf binary
+*.png binary
+*.sh text eol=lf
+Office/Drivers/** linguist-vendored=true
+*.kicad_sch linguist-generated=true
+*.kicad_sym linguist-generated=true

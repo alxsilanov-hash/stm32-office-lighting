@@ -1,0 +1,16 @@
+.DS_Store
+Thumbs.db
+/build/
+.metadata/
+Debug/
+Release/
+*.launch
+*.o
+*.elf
+*.map
+*.lst
+*.pdsprj.*
+*.workspace
+*.kicad_prl
+*-backups/
+~*

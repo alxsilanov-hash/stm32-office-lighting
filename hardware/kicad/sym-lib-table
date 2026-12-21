@@ -1,0 +1,1 @@
+(sym_lib_table (version 7) (lib (name "Processor")(type "KiCad")(uri "${KIPRJMOD}/Processor.kicad_sym")(options "")(descr ""))(lib (name "Lamps")(type "KiCad")(uri "${KIPRJMOD}/Lamps.kicad_sym")(options "")(descr "")))
