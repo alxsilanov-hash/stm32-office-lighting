@@ -23,7 +23,7 @@ No simulator installed? Run `sh scripts/test.sh` with a C11 compiler, or [browse
 | [Control logic](firmware/Core/Src/control.c) | Five light levels, independent overrides, schedule and CRC-16 record validation. Pure C with no STM32 dependencies. |
 | [Peripheral drivers](firmware/Core/Src/app.c) | Seven ADC channels, six PIR inputs, six 1-Wire buses, I²C peripherals and a USART command parser. |
 | [Hardware](hardware/README.md) | Blue Pill, PCF8583 clock, MCP23017 keypad/LCD interface, 24LC256 EEPROM and a DS2408 per zone. |
-| [Simulation](proteus/README.md) | Two ready-to-run input configurations, with switches, potentiometers and LED banks standing in for physical sensors and loads. |
+| [Simulation](proteus/README.md) | Switches and potentiometers emulate sensor inputs. LED banks show the output levels. |
 
 During working hours (08:00 to 18:10, exclusive of the end time), occupied zones use the full five-step range. Vacant zones keep one group on if outdoor light falls below half the calibrated reference or the local ADC code is below 2458. Otherwise they switch off. The schedule also limits manual overrides.
 
@@ -33,7 +33,7 @@ During working hours (08:00 to 18:10, exclusive of the end time), occupied zones
 | --- | --- |
 | [firmware/](firmware/) | STM32CubeIDE project, CubeMX configuration and board firmware |
 | [hardware/](hardware/) | KiCad schematics, PDF exports and pin assignments |
-| [proteus/](proteus/) | Runnable simulation, [alternate inputs](proteus/alternate-inputs/) and [simulation-specific source files](proteus/firmware-overrides/) |
+| [proteus/](proteus/) | Runnable simulation and [simulation-specific source files](proteus/firmware-overrides/) |
 | [tests/](tests/) | Control logic tests that run on a computer |
 | [scripts/](scripts/) | Build and test commands |
 | [docs/](docs/) | Technical report and [screenshots](docs/screenshots/) |
