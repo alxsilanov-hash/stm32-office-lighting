@@ -14,7 +14,7 @@ An STM32F103C8T6 controls four lamp groups in each of six zones. It uses motion,
 2. Press **Run** and wait for the first status block in **VT1**. Simulation time can advance slowly.
 3. Switch **P3** from 1 to 0. With the default potentiometer settings, zone 3 should step from four lit LEDs to one. Restore P3, then increase **RV4** to simulate more daylight.
 
-No simulator installed? Run `sh scripts/test.sh` with a C11 compiler, or [browse the captured scenarios](proteus/README.md#captured-scenarios).
+Without Proteus, run `sh scripts/test.sh` with a C11 compiler to replay the P3 example using the recorded ADC values, or [browse the captured scenarios](proteus/README.md#captured-scenarios).
 
 ## Inside the controller
 
@@ -50,7 +50,7 @@ bash scripts/build.sh proteus   # build/proteus/Office16.hex
 
 > **Two targets.** The board design runs at 72 MHz. The Proteus model runs at 16 MHz, remaps three signals and uses software I²C. Use the [target comparison](hardware/README.md#target-differences) before choosing a build. The supplied simulation HEX is for Proteus only.
 
-The [host tests](tests/test_control.c) sweep all 1,440 minutes of the day and 524,288 combinations of ADC code, outdoor state and motion mask. They also check manual overrides, timer rollover, EEPROM slot boundaries and every single-bit corruption of a sample 32-byte record.
+The [host tests](tests/test_control.c) sweep all 1,440 minutes of the day and 524,288 combinations of a shared indoor ADC code, outdoor state and motion mask. They also check manual overrides, timer rollover, EEPROM slot boundaries and every single-bit corruption of a sample 32-byte record.
 
 Both targets were cross-compiled with GNU Tools for STM32 14.3.1. The rebuilt simulation HEX matched the included file byte for byte. Validation covers host tests and Proteus simulations. Physical hardware and energy savings have not been measured.
 

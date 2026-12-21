@@ -2,8 +2,43 @@
 #include <stdio.h>
 #include <assert.h>
 #include <string.h>
+
+/* Replay the Proteus example with distinct light readings for each zone. */
+static void test_office_demo(void)
+{
+    Office office = {
+        .now = {10, 30, 10}, .time_ok = true, .adc_ok = true,
+        .reference = 3000, .motion = 0x0C,
+        .adc = {3603, 2948, 410, 2006, 3112, 3808, 2416}
+    };
+    const uint8_t automatic[ZONES] = {0, 0, 4, 2, 0, 0};
+    const uint8_t standby[ZONES] = {1, 1, 4, 2, 1, 1};
+
+    regulate(&office);
+    assert(memcmp(office.level, automatic, sizeof automatic) == 0);
+
+    office.motion = 0x08;  /* P3 off, P4 still on */
+    regulate(&office);
+    assert(office.level[2] == 1 && office.level[3] == 2);
+
+    office.motion = 0x0C;
+    office.adc[OUTDOOR] = 983;
+    regulate(&office);
+    assert(memcmp(office.level, standby, sizeof standby) == 0);
+
+    assert(key_action(&office, '4'));
+    assert(key_action(&office, '*'));
+    regulate(&office);
+    assert(office.level[2] == 4 && office.level[3] == 1);
+    assert(key_action(&office, '7'));
+    regulate(&office);
+    assert(memcmp(office.level, standby, sizeof standby) == 0);
+    puts("Office demo: mixed light levels, motion, standby and override OK");
+}
+
 int main(void)
 {
+    test_office_demo();
     Office v = {.time_ok=true,.adc_ok=true,.reference=3000};
     for (unsigned m=0;m<1440;m++) {
         Clock t={m/60,m%60,59};

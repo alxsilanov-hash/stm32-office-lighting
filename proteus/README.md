@@ -33,11 +33,16 @@ The serial parser also accepts `+` and `-`. Send each command on a separate line
 
 [Full schematic](../docs/screenshots/proteus/schematic.png) · [Automatic operation](../docs/screenshots/proteus/automatic.png) · [Outdoor standby](../docs/screenshots/proteus/standby.png)
 
-| Zone 4 at 25% | Zone 4 at 75% | Zone 4 at 100% |
-| --- | --- | --- |
-| [![25 percent](../docs/screenshots/proteus/keypad.png)](../docs/screenshots/proteus/keypad.png) | [![75 percent](../docs/screenshots/proteus/manual-75.png)](../docs/screenshots/proteus/manual-75.png) | [![100 percent](../docs/screenshots/proteus/manual-100.png)](../docs/screenshots/proteus/manual-100.png) |
+Zone 4 starts at 50% with an ADC reading of 2006. Each lit LED represents one lamp group. Select a percentage to open the full capture.
 
-The manual-control and [EEPROM timing](../docs/screenshots/proteus/eeprom.png) captures document separate scenarios from the report. The timing check used a test clock. The bundled interactive build prints ordinary status blocks, so it will not print the same diagnostic transcript.
+| Zone 4 | Input | LEDs on |
+| --- | --- | --- |
+| [25%](../docs/screenshots/proteus/keypad.png) | Keypad `4`, then `*` | D13 |
+| [50%](../docs/screenshots/proteus/automatic.png) | Automatic control | D13–D14 |
+| [75%](../docs/screenshots/proteus/manual-75.png) | Select zone 4 in automatic mode, then send `+` | D13–D15 |
+| [100%](../docs/screenshots/proteus/manual-100.png) | Send `+` again | D13–D16 |
+
+For the 75% and 100% captures, a test build fed commands directly into the receive queue. These runs exercised the command parser and outputs without testing the RS-485 link. The [EEPROM timing check](../docs/screenshots/proteus/eeprom.png) used a test clock. The supplied HEX prints regular status blocks.
 
 ## Rebuild
 
