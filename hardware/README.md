@@ -18,7 +18,7 @@ Open `Processor.kicad_pro` or `Lamps.kicad_pro` in KiCad. Keep the local symbol 
 | ADC | HAL polling, one channel at a time | Register access with a reset for each channel |
 | Startup | Reads the RTC and saved configuration | Sets 10:30:10, selects zone 3 and uses 3000 if the reference is unset |
 
-The two builds share [control.c](../Office/Core/Src/control.c), startup code and HAL drivers. The simulator replaces [three target files](../proteus/firmware/). The [build script](../scripts/build.sh) selects them without modifying the CubeIDE project.
+The two builds share [control.c](../firmware/Core/Src/control.c), startup code and HAL drivers. The simulator replaces [three target files](../proteus/firmware-overrides/). The [build script](../scripts/build.sh) selects them without modifying the CubeIDE project.
 
 ## Board connections
 

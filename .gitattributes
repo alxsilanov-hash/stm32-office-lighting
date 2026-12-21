@@ -3,6 +3,6 @@
 *.pdf binary
 *.png binary
 *.sh text eol=lf
-Office/Drivers/** linguist-vendored=true
+firmware/Drivers/** linguist-vendored=true
 *.kicad_sch linguist-generated=true
 *.kicad_sym linguist-generated=true

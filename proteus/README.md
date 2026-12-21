@@ -21,7 +21,7 @@ Each zone shows the requested lighting level followed by the raw ADC code. The h
 | Restore P3, then turn RV4 from 10% to 90% | Z3 drops to 0% as the light input increases. |
 | Set RV8 so OUT falls below 1500 | Unoccupied zones enter 25% standby with REF at 3000. |
 
-RV2–RV7 represent room light levels. RV1 adjusts LCD contrast. The [alternate project](test/Check20.pdsprj) uses different motion and light inputs with the same firmware. Keep [Check20.hex](test/Check20.hex) beside it. [View the second terminal capture](../docs/screenshots/proteus/alternate-inputs.png).
+RV2–RV7 represent room light levels. RV1 adjusts LCD contrast. The [alternate project](alternate-inputs/Check20.pdsprj) uses different motion and light inputs with the same firmware. Keep [Check20.hex](alternate-inputs/Check20.hex) beside it. [View the second terminal capture](../docs/screenshots/proteus/alternate-inputs.png).
 
 ## Manual control
 
